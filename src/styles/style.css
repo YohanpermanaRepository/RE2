@@ -1,0 +1,615 @@
+:root {
+    --primary: #4db6ac;
+  --primary-variant: #00796b;
+  --secondary: #fbc02d;
+  --background: #031f75;
+  --surface: rgb(8, 102, 164);
+  --error: #ef5350;
+  --warning: #ffa726;
+  --on-background: #f0f0f0;
+  --on-background-grey: #a9a9a9;
+  --on-surface: #f0f0f0;
+}
+
+/* Mode terang */
+[data-theme='light'] {
+  --primary: #6200ee;
+  --primary-variant: #3700b3;
+  --secondary: #018786;
+  --background: #f2f2f2;
+  --surface: #ffffff;
+  --error: #b00020;
+  --warning: #f39c12;
+  --on-background: #1f1f1f;
+  --on-background-grey: #6d6d6d;
+  --on-surface: #000000;
+}
+
+/* --- Global --- */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--background);
+  color: var(--on-background);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+/* --- Header --- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: var(--surface);
+  border-bottom: 2px solid var(--primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+  font-size: 28px;
+}
+
+header .navigation ul li {
+  display: inline-block;
+  font-size: 18px;
+  margin: 0 12px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--on-background);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* --- Konten utama --- */
+main {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* --- Input dan Textarea --- */
+input,
+textarea {
+  padding: 14px;
+  margin: 10px 0;
+  font-family: inherit;
+  border: 1px solid #666;
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--on-background);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--on-background-grey);
+}
+
+/* --- Form Tambah Catatan --- */
+.note-input {
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.note-input button {
+  padding: 12px;
+  background-color: var(--primary);
+  color: var(--on-surface);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.note-input button:hover {
+  background-color: var(--primary-variant);
+}
+
+/* --- Daftar Catatan --- */
+.notes-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 16px;
+}
+
+.note-item {
+  background-color: var(--surface);
+  padding: 20px;
+  border-radius: 16px;
+  border: 2px solid var(--primary);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.note-item__title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.note-item__createdAt {
+  font-size: 14px;
+  color: var(--on-background-grey);
+}
+
+.note-item__body {
+  margin-top: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+}
+
+/* --- Tombol catatan --- */
+.note-item__delete-button,
+.note-item__archive-button,
+.note-item__detail-button {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: transparent;
+  transition: color 0.3s ease;
+}
+
+.note-item__delete-button {
+  color: #e53935;
+}
+
+.note-item__delete-button:hover {
+  color: #b71c1c;
+}
+
+.note-item__archive-button {
+  color: #fbc02d;
+}
+
+.note-item__archive-button:hover {
+  color: #f57f17;
+}
+
+.note-item__detail-button a {
+  color: #81c784;
+}
+
+.note-item__detail-button:hover a {
+  color: #388e3c;
+}
+
+/* --- Detail Halaman --- */
+.detail-page {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.detail-page__title {
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.detail-page__body {
+  margin-top: 20px;
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+/* --- Tombol Aksi Mengambang --- */
+
+.add-new-page__action,
+.detail-page__action,
+.homepage__action {
+  bottom: 32px;
+  display: flex;
+  gap: 16px;
+  position: fixed;
+  right: 32px;
+}
+
+.action{
+  align-items: center;
+  background-color: #008f94;
+  border: 0;
+  color: #ffffff;
+  color: var(--background);
+  cursor: pointer;
+  display: flex;
+  font-size: 22px;
+  height: 40px;
+  justify-content: center;
+  padding: 4px;
+  width: 40px;
+}
+
+.action:hover {
+  background-color: var(--primary-variant);
+}
+
+/* --- Toggle Tombol --- */
+.toggle-theme,
+.toggle-locale {
+  background: none;
+  border: none;
+  color: var(--on-background);
+  font-size: 24px;
+  margin: 0 12px;
+  cursor: pointer;
+}
+
+/* --- Form Login / Register --- */
+.input-login input,
+.input-register input {
+  border: 2px solid var(--primary);
+  background-color: var(--surface);
+}
+
+.input-login button,
+.input-register button {
+  background-color: var(--primary);
+  color: var(--on-surface);
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --- Halaman Not Found --- */
+.page-not-found {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* --- Responsif --- */
+@media screen and (min-width: 650px) {
+  .notes-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-page__title {
+    font-size: 56px;
+  }
+}
+
+@media screen and (min-width: 850px) {
+  .notes-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .notes-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media screen and (max-width: 500px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    flex-direction: column;
+  }
+}
+
+.button-logout {
+  align-items: center;
+  background-color: initial;
+  border: 0;
+  color: #fff;
+  color: var(--on-background);
+  cursor: pointer;
+  display: flex;
+  font-size: 23px;
+  gap: 8px;
+}
+.button-logout:hover {
+  color: var(--primary);
+} 
+
+
+/* Tambahkan ke file CSS global (misalnya index.css atau App.css) */
+.swal2-popup {
+  border-radius: 16px !important;
+  padding: 20px !important;
+  background: #f9fbff !important;
+  border: 1px solid #d0e1ff !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+.swal2-title {
+  color: #1e3a8a !important; /* biru tua */
+  font-size: 1.4rem !important;
+  font-weight: 600 !important;
+}
+
+.swal2-html-container {
+  color: #374151 !important;
+  font-size: 1rem !important;
+}
+
+.swal2-confirm {
+  background-color: #00796b;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-weight: 500 !important;
+  transition: 0.3s;
+}
+
+.swal2-confirm:hover {
+  background-color: #4e4e4e !important; /* biru lebih gelap saat hover */
+}
+
+.swal2-cancel {
+  background-color: #e5e7eb !important; /* abu-abu muda */
+  color: #111827 !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
+  font-weight: 500 !important;
+  transition: 0.3s;
+}
+
+.swal2-cancel:hover {
+  background-color: #d1d5db !important;
+}
+
+/* Kontainer utama */
+.tambahpage__input {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: var(--surface, #f9fafb);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Input judul */
+.tambahpage__input__title {
+  width: 100%;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  padding: 10px 0;
+  background: transparent;
+  color: var(--on-background, #111827);
+  border-bottom: 2px solid var(--primary, #3b82f6);
+  transition: border-color 0.3s;
+}
+
+.tambahpage__input__title::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.tambahpage__input__title:focus {
+  border-color: var(--primary-variant, #6200ee);
+}
+
+/* Area body (contenteditable) */
+.tambahpage__input__body {
+  min-height: 250px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--on-background, #111827);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #ffffff;
+  outline: none;
+  overflow-y: auto;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.tambahpage__input__body:focus {
+  border-color: var(--primary, #3b82f6);
+  background: #f9fbff;
+}
+
+/* Placeholder custom untuk contentEditable */
+.tambahpage__input__body:empty:before {
+  content: attr(data-placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .tambahpage__input {
+    padding: 16px;
+  }
+
+  .tambahpage__input__title {
+    font-size: 1.4rem;
+  }
+
+  .tambahpage__input__body {
+    min-height: 180px;
+    font-size: 1rem;
+  }
+}
+
+/* Mode Gelap (kalau kamu punya toggle theme) */
+[data-theme='dark'] .tambahpage__input {
+  background-color: #1f2937;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='dark'] .tambahpage__input__title {
+  color: #f3f4f6;
+  border-bottom-color: #60a5fa;
+}
+
+[data-theme='dark'] .tambahpage__input__body {
+  background: #111827;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+[data-theme='dark'] .tambahpage__input__body:empty:before {
+  color: #6b7280;
+}
+
+
+/* Umum untuk halaman login & register */
+.login-page,
+.register-page {
+  max-width: 400px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-page h2,
+.register-page h2 {
+  margin-bottom: 24px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #666666;
+}
+
+/* Form Container */
+.input-login form,
+.input-buat-akun form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Label */
+.input-login label,
+.input-buat-akun label {
+  text-align: left;
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+/* Input */
+.input-login input,
+.input-buat-akun input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-login input:focus,
+.input-buat-akun input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+/* Tombol */
+.input-login button,
+.input-buat-akun button {
+  margin-top: 10px;
+  padding: 10px 0;
+  background-color: #6200ee;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.input-login button:hover,
+.input-buat-akun button:hover {
+  background-color: #535353;
+}
+
+/* Teks bawah */
+.login-page p,
+.register-page p {
+  margin-top: 18px;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.login-page a,
+.register-page a {
+  color: #6200ee;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-page a:hover,
+.register-page a:hover {
+  text-decoration: underline;
+}
+
+/* 🌑 Mode Gelap (opsional, jika pakai theme toggle) */
+[data-theme='dark'] .login-page,
+[data-theme='dark'] .register-page {
+  color: #e5e7eb;
+}
+
+[data-theme='dark'] .input-login form,
+[data-theme='dark'] .input-buat-akun form {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: none;
+}
+
+[data-theme='dark'] .input-login label,
+[data-theme='dark'] .input-buat-akun label {
+  color: #d1d5db;
+}
+
+[data-theme='dark'] .input-login input,
+[data-theme='dark'] .input-buat-akun input {
+  background: #111827;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+[data-theme='dark'] .input-login input:focus,
+[data-theme='dark'] .input-buat-akun input:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 4px rgba(96, 165, 250, 0.4);
+}
+
+[data-theme='dark'] .input-login button,
+[data-theme='dark'] .input-buat-akun button {
+  background-color: #3b82f6;
+}
+
+[data-theme='dark'] .input-login button:hover,
+[data-theme='dark'] .input-buat-akun button:hover {
+  background-color: #6200ee;
+}
